@@ -112,7 +112,7 @@ params ["_pos"];
         // --- COLLECT PERSISTENT OBJECTS ---
         private _persistentObjects = [_boat, _blackbox];
 
-        // Find a clear surface position over water more than seven metres deep.
+        // Find a clear surface position over water more than 10 metres deep.
         private _boatPositions = [[_sitePos # 0, _sitePos # 1, 0]];
         for "_distance" from 10 to 50 step 10 do {
             for "_direction" from 0 to 330 step 30 do {
@@ -122,7 +122,7 @@ params ["_pos"];
         _boatPositions = _boatPositions call BIS_fnc_arrayShuffle;
         private _positionIndex = _boatPositions findIf {
             surfaceIsWater _x
-            && {getTerrainHeightASL _x < -7}
+            && {getTerrainHeightASL _x < -10}
             && {nearestObjects [_x, ["Ship", "LandVehicle", "Air", "Man", "House", "Static"], 15] isEqualTo []}
         };
 
